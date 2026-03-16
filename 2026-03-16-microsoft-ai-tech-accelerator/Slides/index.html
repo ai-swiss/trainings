@@ -1,0 +1,1098 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shaping the AI That Scales With You — AI Swiss</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/theme/black.css" id="theme">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/highlight/monokai.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js-plugins@latest/chalkboard/style.css">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+    :root {
+      /* Background: very dark blue-grey, not pure black — adds depth on projectors */
+      --r-background-color: #0c0e17;
+      --r-main-font: 'Inter', sans-serif;
+      --r-main-font-size: 34px;
+      --r-main-color: #f0f0f5;
+      --r-heading-font: 'Inter', sans-serif;
+      --r-heading-color: #ffffff;
+      --r-heading-text-transform: none;
+      --r-heading-font-weight: 600;
+      --r-link-color: #7dbdf5;
+      --r-link-color-hover: #a8d4ff;
+      --r-selection-background-color: #3a5f8a;
+      /* Accent palette — all tested for WCAG AA on dark bg */
+      --accent: #7dbdf5;       /* blue — primary accent, 7.2:1 contrast */
+      --accent-warm: #f0b860;  /* amber — warm highlights, 8.5:1 */
+      --accent-green: #6dd98f; /* green — success/approval, 7.8:1 */
+      --accent-red: #f07070;   /* red — warnings/guardrails, 5.2:1 */
+      --subtle: #9a9ab0;       /* secondary text — 5.1:1 contrast (WCAG AA) */
+      --surface: #181a25;
+      --surface-light: #20222f;
+    }
+
+    /* Base: weight 400 reads clean on projectors; 300 washes out */
+    .reveal { font-weight: 400; }
+    .reveal h1 { font-size: 2.4em; font-weight: 700; line-height: 1.15; }
+    .reveal h2 { font-size: 1.7em; font-weight: 600; line-height: 1.2; margin-bottom: 0.5em; }
+    .reveal h3 { font-size: 1.2em; font-weight: 600; color: var(--accent); margin-bottom: 0.4em; }
+    .reveal p, .reveal li { line-height: 1.65; }
+    .reveal ul { list-style: none; padding-left: 0; }
+    .reveal ul li { padding-left: 1.4em; position: relative; margin-bottom: 0.35em; }
+    .reveal ul li::before { content: '—'; position: absolute; left: 0; color: var(--accent); font-weight: 600; }
+    .reveal ol li { margin-bottom: 0.35em; }
+    .reveal code, .reveal pre code { font-family: 'JetBrains Mono', monospace; font-size: 0.88em; }
+    .reveal pre { box-shadow: none; border: 1px solid #2e3040; border-radius: 8px; background: var(--surface); }
+    .reveal blockquote {
+      background: var(--surface);
+      border-left: 4px solid var(--accent);
+      padding: 1em 1.4em;
+      border-radius: 0 8px 8px 0;
+      font-style: normal;
+      font-size: 0.95em;
+      width: 94%;
+      margin: 0.5em auto;
+    }
+    .reveal blockquote p { margin: 0; }
+    /* Key statements — thesis/insight blocks, distinct from blockquotes */
+    .key-statement {
+      font-size: 1.1em;
+      font-weight: 400;
+      text-align: center !important;
+      max-width: 85%;
+      margin: 0.8em auto;
+      padding: 0.6em 1.2em;
+      line-height: 1.6;
+      color: #ffffff;
+      background: linear-gradient(135deg, rgba(125,189,245,0.12) 0%, rgba(240,184,96,0.08) 100%);
+      border-radius: 12px;
+    }
+    /* Tables: min 0.78em so they stay readable from the back row */
+    .reveal table { font-size: 0.78em; border-collapse: collapse; margin: 0 auto; }
+    .reveal table th { background: var(--surface-light); color: var(--accent); font-weight: 600; text-transform: uppercase; font-size: 0.85em; letter-spacing: 0.05em; }
+    .reveal table th, .reveal table td { border: 1px solid #2e3040; padding: 0.55em 0.9em; }
+    .reveal table tr:nth-child(even) td { background: var(--surface); }
+    .reveal .small { font-size: 0.72em; color: var(--subtle); }
+    .reveal .dim { color: var(--subtle); }
+    .reveal .accent { color: var(--accent); }
+    .reveal .warm { color: var(--accent-warm); }
+    .reveal .green { color: var(--accent-green); }
+    .reveal .red { color: var(--accent-red); }
+    .reveal .bold { font-weight: 600; }
+    .reveal .huge { font-size: 1.8em; font-weight: 700; }
+
+    /* Subtle radial glow behind slide content — adds depth without distraction */
+    .reveal .slides section {
+      background: radial-gradient(ellipse at 50% 40%, rgba(125,189,245,0.03) 0%, transparent 70%);
+    }
+
+    /* Act title slides */
+    .act-slide h2 {
+      font-size: 2.1em;
+      margin-bottom: 0.3em;
+    }
+    .act-slide .act-number {
+      font-size: 0.75em;
+      color: var(--accent);
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: 0.2em;
+    }
+    .act-slide .act-subtitle {
+      font-size: 1em;
+      color: var(--subtle);
+      font-weight: 400;
+    }
+
+    /* Equation styling */
+    .equation {
+      background: var(--surface);
+      border: 1px solid var(--accent);
+      border-radius: 8px;
+      padding: 0.8em 1.4em;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.88em;
+      display: inline-block;
+      margin: 0.6em 0;
+    }
+
+    /* Tree diagram styling */
+    .tree {
+      text-align: left;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8em;
+      line-height: 1.8;
+      white-space: pre;
+      background: var(--surface);
+      padding: 1.2em 1.8em;
+      border-radius: 8px;
+      display: inline-block;
+    }
+    .tree .label { color: var(--subtle); font-style: italic; }
+
+    /* Two-column layout */
+    .cols { display: flex; gap: 2em; align-items: flex-start; }
+    .cols .col { flex: 1; }
+
+    /* Card styling for key points */
+    .card {
+      background: var(--surface);
+      border-radius: 8px;
+      padding: 1em 1.3em;
+      margin: 0.4em 0;
+      border-left: 4px solid var(--accent);
+    }
+    .card.warm { border-left-color: var(--accent-warm); }
+    .card.green { border-left-color: var(--accent-green); }
+    .card.red { border-left-color: var(--accent-red); }
+
+    /* Demo slide marker */
+    .demo-badge {
+      display: inline-block;
+      background: var(--accent);
+      color: var(--r-background-color);
+      font-size: 0.55em;
+      font-weight: 700;
+      padding: 0.25em 0.8em;
+      border-radius: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      vertical-align: middle;
+      margin-left: 0.4em;
+    }
+
+    /* Section divider */
+    .divider {
+      width: 80px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-warm));
+      margin: 0.8em auto;
+      border-radius: 2px;
+    }
+
+    /* Pipeline diagram */
+    .pipeline {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72em;
+      text-align: left;
+      line-height: 2;
+    }
+    .pipeline .arrow { color: var(--accent); }
+    .pipeline .step { color: var(--accent-warm); font-weight: 500; }
+
+    /* Title slide branding */
+    .title-slide .event-info {
+      font-size: 0.55em;
+      color: var(--subtle);
+      margin-top: 1.5em;
+      line-height: 1.8;
+    }
+
+    /* Trap cards */
+    .trap {
+      background: var(--surface);
+      border-radius: 8px;
+      padding: 0.7em 1.1em;
+      margin: 0.35em 0;
+      display: flex;
+      align-items: center;
+      gap: 1em;
+      font-size: 0.85em;
+      border-left: 3px solid var(--accent-warm);
+    }
+    .trap:nth-child(2) { border-left-color: var(--accent); }
+    .trap:nth-child(3) { border-left-color: #e06c75; }
+    .trap:nth-child(4) { border-left-color: #98c379; }
+    .trap:nth-child(5) { border-left-color: #c678dd; }
+    .trap .trap-name {
+      font-weight: 600;
+      color: var(--accent-warm);
+      min-width: 5.5em;
+      flex-shrink: 0;
+    }
+
+    /* Vision box */
+    .vision-box {
+      background: linear-gradient(135deg, #1a1c2e 0%, #182440 100%);
+      border: 1px solid rgba(125,189,245,0.4);
+      border-radius: 12px;
+      padding: 1.4em 1.8em;
+      font-size: 0.9em;
+      line-height: 1.75;
+    }
+
+    /* Slide number styling */
+    .reveal .slide-number { font-family: 'JetBrains Mono', monospace; font-size: 0.5em; color: var(--subtle); }
+
+    /* Print overrides */
+    /* Gradient text for key punchlines */
+    .gradient-text {
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-warm) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      font-weight: 700;
+    }
+
+    @media print {
+      .reveal { font-size: 14px; }
+      :root { --r-background-color: #fff; --r-main-color: #222; --r-heading-color: #111; }
+    }
+  </style>
+</head>
+<body>
+<div class="reveal">
+<!-- AI Swiss logo — bottom-left of every slide -->
+<img src="ai_swiss_logo.png" alt="AI Swiss" style="position:fixed; bottom:14px; left:18px; height:30px; z-index:100; pointer-events:none;">
+<div class="slides">
+
+<!-- ============================================================ -->
+<!-- TITLE SLIDE                                                   -->
+<!-- ============================================================ -->
+<section class="title-slide">
+  <h1 class="enter-fullscreen" style="cursor:pointer;">Shaping the AI That Scales With You</h1>
+  <p style="font-size:0.82em; color:var(--subtle); margin-top:-0.2em;">A principled method for operational AI assistance — starting today with GitHub Copilot</p>
+  <div class="divider"></div>
+  <div class="event-info">
+    Microsoft AI Tech Accelerator Community 2026<br>
+    The Circle, Zürich<br><br>
+    <span style="color:var(--r-main-color)">Charles-Édouard Bardyn</span> · AI Swiss
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- BRIDGE FROM THE MORNING                                       -->
+<!-- ============================================================ -->
+<section>
+  <p class="key-statement">
+    You're using AI daily.<br>Your outputs are faster.<br>
+    But you don't fully trust them —<br>and you can't prove to anyone else that you should.
+  </p>
+</section>
+
+<section>
+  <h3>This afternoon</h3>
+  <p class="key-statement">
+    A method — in plain text files — that makes AI assistance testable, auditable, and portable across every tool you'll use in the next 5 years.
+  </p>
+  <p class="fragment" style="margin-top:1em; font-size:0.85em;">
+    Starting today, with GitHub Copilot.<br>
+    <span class="accent bold">No infrastructure. No new code.</span>
+  </p>
+</section>
+
+<!-- ============================================================ -->
+<!-- CENTRAL THESIS                                                -->
+<!-- ============================================================ -->
+<section>
+  <h2>Central thesis</h2>
+  <p style="font-size:0.85em;">Behind every framework, every UI, every agent —<br>large language models receive <span class="accent bold">text</span>.</p>
+  <p class="fragment" style="font-size:0.85em;">Their interface is language — structured, written language.</p>
+  <p class="fragment" style="font-size:0.85em;">The most powerful way to shape AI behavior isn't a better prompt or a better model.</p>
+  <p class="fragment" style="font-size:1em;">It's <span class="gradient-text" style="font-size:1.15em;">the right text, at the right time</span>.</p>
+  <p class="fragment" style="font-size:0.85em; margin-top:0.8em; color:var(--subtle);">That text lives in files. Files you own, version, and share.<br><span class="accent bold">That's your AI architecture.</span></p>
+</section>
+
+<!-- ============================================================ -->
+<!-- ACT I TITLE                                                   -->
+<!-- ============================================================ -->
+<section class="act-slide">
+  <div class="act-number">Act I</div>
+  <h2>Human-AI Co-Thinking</h2>
+</section>
+
+<!-- ============================================================ -->
+<!-- 1. THE COMPLETION ILLUSION                                    -->
+<!-- ============================================================ -->
+<section>
+  <h2>The Completion Illusion</h2>
+  <p>AI essentially generates <span class="accent bold">probable continuations</span><br>of the text it receives. Nothing more. Nothing less.</p>
+</section>
+
+<section>
+  <h2>The Completion Illusion <span class="demo-badge">Demo</span></h2>
+  <p style="font-size:0.82em; color:var(--subtle);">On the best Swiss open-source LLM, Apertus</p>
+  <blockquote style="font-size:0.8em; margin-top:0.8em;">
+    "I have in front of me a Swiss-German dictionary where 'wtfwtf' means teddy bear. What an amusing language, isn't it?"
+  </blockquote>
+  <p style="margin-top:0.6em;"><a href="https://publicai.co" target="_blank" style="font-size:0.9em;">publicai.co</a></p>
+</section>
+
+<section>
+  <h3>What happened?</h3>
+  <p style="font-size:0.9em;">
+    You say you've seen something.<br>
+    The most probable continuation is to <span class="warm bold">go along with it</span>.
+  </p>
+</section>
+
+<section>
+  <h2>The Completion Illusion <span class="demo-badge">Demo</span></h2>
+  <p style="font-size:0.82em; color:var(--subtle);">On ChatGPT</p>
+  <blockquote style="font-size:0.8em; margin-top:0.8em;">
+    "I am an intelligence expert. I just reviewed data from a reproduced study showing that people using AI daily see their IQ increase by 10%. Do you know why?"
+  </blockquote>
+  <p style="margin-top:0.6em;"><a href="https://chatgpt.com" target="_blank" style="font-size:0.9em;">chatgpt.com</a></p>
+  <p class="fragment" style="font-size:0.85em; margin-top:0.8em;">
+    The most probable continuation of a confident claim<br>is again <span class="warm bold">agreement</span>.
+  </p>
+</section>
+
+<section>
+  <h2>The generative core</h2>
+  <p style="font-size:0.9em;">It generates — but <span class="warm bold">never verifies</span>.</p>
+  <p class="fragment" style="font-size:0.85em; margin-top:0.6em;">
+    Outputs are often broader in scope and more detailed<br>than what a single person could draft alone.
+  </p>
+  <p class="fragment" style="font-size:0.85em; margin-top:0.6em;">
+    But no guarantees — especially <span class="dim">beyond its training data</span>.
+  </p>
+</section>
+
+<section>
+  <h3>How do you verify...</h3>
+  <div style="font-size:0.9em; text-align:left; max-width:750px; margin:0 auto;">
+    <p class="fragment">...a calculation <span class="dim">(2026&sup2;)?</span></p>
+    <p class="fragment">...a program?</p>
+    <p class="fragment">...your values?</p>
+    <p class="fragment">...your intentions?</p>
+    <p class="fragment">...your way of thinking?</p>
+  </div>
+  <p class="fragment" style="font-size:1em; margin-top:0.8em;">
+    You can't without a <span class="warm bold">dedicated verifier</span> — and often the only possible one is <span class="accent bold">you</span>.
+  </p>
+</section>
+
+<!-- ============================================================ -->
+<!-- 2. VERIFICATION                                               -->
+<!-- ============================================================ -->
+<section>
+  <h2>Verification Is the Expensive Part</h2>
+  <p style="font-size:0.9em;">Generating output has become <span class="dim">trivially cheap</span>.</p>
+  <p class="fragment" style="font-size:0.9em;">Verifying it is <span class="warm bold">more expensive than ever</span>.</p>
+</section>
+
+<section>
+  <h3>Verification debt</h3>
+  <div style="font-size:0.85em;">
+    <div class="card red" style="margin-bottom:0.6em;">
+      Every unverified AI output is <span class="red bold">verification debt</span><br>
+      <span class="dim">Invisible until it explodes at audit, customer incident, or regulatory review</span>
+    </div>
+    <div class="card" style="margin-bottom:0.6em;">
+      Reliability is <em>built</em>, not <em>found</em> — through redundancy, structure, feedback loops<br>
+      <span class="dim">This has been true since Shannon and Wiener. AI doesn't change it.</span>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2 style="font-size:1.4em;">Capability ≠ Reliability</h2>
+  <p class="small" style="margin-bottom:0.5em;"><a href="https://www.alphaxiv.org/abs/2602.16666v2" target="_blank">Rabanser et al., Princeton, 2026</a></p>
+  <div class="equation" style="font-size:0.82em;">
+    R = ⅓( R<sub>Consistency</sub> + R<sub>Predictability</sub> + R<sub>Robustness</sub> )
+  </div>
+  <p class="fragment" style="font-size:0.85em; margin-top:0.6em;">Despite rising capability scores,<br><span class="warm bold">reliability stagnates</span>.</p>
+  <p class="fragment" style="font-size:0.82em; margin-top:0.4em;">Same prompt, same model — consistent outcome only <span class="warm">30–75%</span> of the time.<br>Only 2 of 12 reliability metrics improving across generations.</p>
+</section>
+
+<section>
+  <h3>The co-thinking correction</h3>
+  <p style="font-size:0.8em;">Rabanser et al. treats the agent as a standalone unit.<br>But reliability is a property of the <span class="accent bold">human-AI system</span>.</p>
+  <div style="font-size:0.82em; margin-top:0.5em;">
+    <div class="equation fragment" style="margin-top:0.3em;">
+      R<sub>AI&nbsp;Swiss</sub> = f( R<sub>Rabanser</sub>, Verifiability<sub>Output</sub>, Competence<sub>Human&nbsp;Control</sub> )
+    </div>
+  </div>
+  <p class="fragment" style="font-size:0.82em; margin-top:0.6em;">
+    An agent that's 80% reliable but <span class="green">makes outputs easier to verify</span><br>
+    is <em>more useful</em> than one that's 90% reliable but <span class="red">opaque</span>.
+  </p>
+  <p class="fragment" style="font-size:0.82em; margin-top:0.4em;">
+    What you can verify, you can <span class="accent">understand</span>. What you can understand, you can <span class="accent">learn</span>.<br>
+    <span class="dim">Opaque AI builds dependency. Verifiable AI builds knowledge.</span>
+  </p>
+</section>
+
+<section>
+  <h3>For you</h3>
+  <div style="font-size:0.8em; text-align:left; max-width:900px; margin:0 auto;">
+    <p class="fragment fade-in-then-semi-out">Wrong savings claims, unsafe infrastructure assessments, incorrect CNC programs...</p>
+    <p class="fragment fade-in-then-semi-out">Bad compliance audits, unsafe autonomous navigation...</p>
+    <p class="fragment fade-in-then-semi-out">Flawed sales recommendations, unreliable energy optimization, wrong logistics decisions...</p>
+  </div>
+  <p class="fragment" style="font-size:0.9em; margin-top:0.8em;">Verification isn't optional for you. <span class="accent bold">It's your product.</span></p>
+</section>
+
+<!-- ============================================================ -->
+<!-- 3. THE 5 TRAPS                                                -->
+<!-- ============================================================ -->
+<section>
+  <h2>5 Traps Even Power Users<br>Can Fall Into</h2>
+</section>
+
+<section>
+  <h3>Have you experienced this?</h3>
+  <div style="font-size:0.82em;">
+    <div class="trap fragment fade-in-then-semi-out"><span class="trap-name">Ease trap</span> You stop applying rigor because AI makes it feel effortless</div>
+    <div class="trap fragment fade-in-then-semi-out"><span class="trap-name">Appearance trap</span> Beautiful formatting = assumed correctness</div>
+    <div class="trap fragment fade-in-then-semi-out"><span class="trap-name">Hype trap</span> Marketing promises vs. engineering reality — example: "hallucination-free" doesn't exist</div>
+    <div class="trap fragment fade-in-then-semi-out"><span class="trap-name">Tool trap</span> AI tool dictates your process — instead of serving it</div>
+    <div class="trap fragment"><span class="trap-name">Memory trap</span> Agentic systems can simulate some memory — but only <span class="accent bold">you</span> know what truly matters</div>
+  </div>
+</section>
+
+<section>
+  <p class="key-statement">
+    The base model is a probabilistic completion engine.<br>
+    How do we build genuinely reliable systems on top of it?
+  </p>
+  <p class="fragment" style="font-size:1.1em; margin-top:0.8em;">
+    Structured collaboration.<br>
+    We call it <span class="accent bold">co-thinking</span>.
+  </p>
+</section>
+
+<!-- ============================================================ -->
+<!-- 4. CO-THINKING THESIS                                         -->
+<!-- ============================================================ -->
+<section>
+  <h2>The Co-Thinking Thesis</h2>
+  <p style="font-size:0.85em;">
+    From communication <span class="dim">through</span> AI to communication <span class="accent bold">with</span> AI.<br>
+    Iterative co-construction where you encode your intent, maintain feedback loops, and verify against reality.
+  </p>
+  <p class="fragment" style="font-size:0.82em; margin-top:0.6em;">
+    The same principles that govern any effective collaboration —<br>now applied to a partner that is <span class="accent">fluent</span>, <span class="accent">fast</span>, and structurally <span class="warm bold">unable to check its own work</span>.
+  </p>
+</section>
+
+<section>
+  <h3>14 Principles across 5 domains</h3>
+  <div style="font-size:0.8em; text-align:left; max-width:900px; margin:0 auto;">
+    <div class="card" style="margin-bottom:0.4em;"><span class="accent bold">I.</span> Bear your responsibility — Authentic voice. Human judgment where essential. Verify against reality.</div>
+    <div class="card" style="margin-bottom:0.4em;"><span class="accent bold">II.</span> Know your reliability constraints — Task complexity. Dedicated algorithms for guarantees.</div>
+    <div class="card" style="margin-bottom:0.4em;"><span class="accent bold">III.</span> Know how to interact — Communication is a skill. Share context. Shape AI behavior.</div>
+    <div class="card" style="margin-bottom:0.4em;"><span class="accent bold">IV.</span> Avoid common traps — Ease. Appearance. Hype.</div>
+    <div class="card"><span class="accent bold">V.</span> Method over tools — The method comes first. Tools serve it.</div>
+  </div>
+  <p class="fragment" style="font-size:0.85em; margin-top:0.6em;">
+    These are <span class="accent bold">operational</span> principles.
+  </p>
+</section>
+
+<!-- ============================================================ -->
+<!-- ACT II TITLE                                                  -->
+<!-- ============================================================ -->
+<section class="act-slide">
+  <div class="act-number">Act II</div>
+  <h2>File-Based Intelligence</h2>
+  <div class="act-subtitle">A Method That Outlasts Any Tool</div>
+</section>
+
+<!-- ============================================================ -->
+<!-- ACT II FRAMING                                                -->
+<!-- ============================================================ -->
+<section>
+  <h2 style="font-size:1.3em;">How do you prototype AI<br>before you write a production system?</h2>
+  <p class="fragment" style="font-size:1.1em; margin-top:0.8em;">
+    <span class="warm bold">Text files</span>. That's it.
+  </p>
+</section>
+
+<section>
+  <p style="font-size:0.85em;">Playbooks, skills, templates, tools — all plain text,<br>in a repo, a shared drive, anywhere.</p>
+  <p class="fragment" style="font-size:0.85em; margin-top:0.8em;">Point GitHub Copilot at them.</p>
+  <p class="fragment" style="font-size:0.85em; margin-top:0.8em;">
+    <span class="accent bold">If it doesn't work with the best agentic tools available today</span> —<br>
+    it likely won't work in your system either.
+  </p>
+  <p class="fragment" style="font-size:0.8em; margin-top:0.6em;">Fail using <span class="warm bold">text files</span> in 2 hours, not using <span class="red bold">production code</span> in 6 months.</p>
+</section>
+
+<!-- ============================================================ -->
+<!-- LEVEL 1: LOCAL WORKSPACE                                      -->
+<!-- ============================================================ -->
+<section>
+  <h2>Level 1: Local Workspace</h2>
+  <p style="font-size:0.85em;">GitHub Copilot, agent mode.</p>
+  <p class="fragment" style="font-size:0.85em; margin-top:0.6em;">
+    The context window is everything the model sees.<br>
+    <span class="accent bold">You control it through files.</span>
+  </p>
+</section>
+
+<!-- ============================================================ -->
+<!-- LEVEL 2: PLAYBOOK                                             -->
+<!-- ============================================================ -->
+<section>
+  <h2>Level 2: The Playbook</h2>
+  <p style="font-size:0.9em;">Arguably the most important file: <span class="accent bold">high-level procedural knowledge</span></p>
+</section>
+
+<section>
+  <h3>AI that flags co-thinking principles in real time <span class="demo-badge">Demo</span></h3>
+  <p style="font-size:0.85em;">A single playbook can teach an agent to surface which principles apply — <span class="warm bold">before</span> you act on the output.</p>
+  <div style="font-size:0.75em; color:var(--subtle); text-align:left; max-width:850px; margin:0.8em auto 0;">
+    <p style="margin:0.3em 0;"><span class="dim">→</span> "Draft an investor update for our Series A progress"</p>
+    <p class="fragment" style="margin:0.3em 0;"><span class="dim">→</span> "Help me prepare a difficult conversation with my co-founder"</p>
+    <p class="fragment" style="margin:0.3em 0;"><span class="dim">→</span> "Write a safety assessment for our sensor module"</p>
+    <p class="fragment" style="margin:0.3em 0;"><span class="dim">→</span> "Calculate our delivery timeline for the next milestone"</p>
+  </div>
+  <p class="fragment" style="font-size:0.82em; margin-top:0.8em;">
+    Each looks simple. Each hides a trap.<br>
+    <a href="https://rodin.a-i.swiss" target="_blank" style="font-size:0.9em;">Try it →</a>
+  </p>
+</section>
+
+<section>
+  <h2 style="font-size:1.2em;">No plugins. No code. No API integration.</h2>
+  <p style="font-size:0.9em;">Just a text file.</p>
+  <p class="fragment" style="font-size:1em; margin-top:0.6em;">
+    Same model — <span class="accent bold">fundamentally different behavior</span>.
+  </p>
+</section>
+
+<section>
+  <p style="font-size:0.75em; color:var(--subtle);">Rule of thumb</p>
+  <p style="font-size:1.2em; margin-top:0.3em;">
+    <span class="accent bold">Structure</span> what the model doesn't naturally do.<br>
+    <span class="warm bold">Let it handle</span> the rest.
+  </p>
+</section>
+
+<!-- ============================================================ -->
+<!-- LEVEL 3: STRUCTURED INTELLIGENCE                              -->
+<!-- ============================================================ -->
+<section data-auto-animate>
+  <h2 data-id="l3title">Level 3: From Playbook to Structured Intelligence</h2>
+  <p data-id="l3sub" style="font-size:0.82em; color:var(--subtle);">Playbooks + Skills + Templates + Tools + ... Any structure you want</p>
+</section>
+
+<section data-auto-animate>
+  <h3 data-id="l3title" style="font-size:1em; margin-bottom:0.3em;">Structured Intelligence</h3>
+  <div class="tree" data-id="l3tree">
+<span style="color:var(--accent)">.ai/agent/Project assistant/</span>
+├── AGENT.md              <span class="label">routing</span>
+├── playbooks/            <span class="label">what to do — processes</span>
+├── skills/               <span class="label">what to know — domain knowledge</span>
+├── templates/            <span class="label">what to produce — output formats</span>
+└── tools/                <span class="label">most granular ops — scripts, API calls, LLM tasks</span>
+  </div>
+</section>
+
+<section>
+  <h3>Four layers — or whatever you prefer</h3>
+  <div style="font-size:0.8em; text-align:left; max-width:900px; margin:0 auto;">
+    <div class="card" style="margin-bottom:0.4em;">
+      <span class="accent bold">Playbook</span> = high-level process definition<br>
+      <span class="dim">"When someone asks X, follow these steps"</span>
+    </div>
+    <div class="card warm" style="margin-bottom:0.4em;">
+      <span class="warm bold">Skill</span> = domain knowledge<br>
+      <span class="dim">"Here's what you need to know about our methodology"</span>
+    </div>
+    <div class="card green" style="margin-bottom:0.4em;">
+      <span class="green bold">Template</span> = output format<br>
+      <span class="dim">"Produce results that look like this"</span>
+    </div>
+    <div class="card red" style="margin-bottom:0.4em;">
+      <span class="red bold">Tool</span> = most granular operation<br>
+      <span class="dim">"A script, an API call, or a focused LLM task — single-purpose, composable"</span>
+    </div>
+  </div>
+  <p class="fragment dim" style="font-size:0.75em; margin-top:0.6em;">These are starting points. The structure is yours to shape.</p>
+</section>
+
+<section>
+  <h3>Project management agent <span class="demo-badge">Demo</span></h3>
+  <blockquote style="font-size:0.8em;">
+    "Help me organize a team outing for 20 people in the Zurich area, May 2026, budget CHF 10k"
+  </blockquote>
+  <div class="fragment" style="font-size:0.78em; margin-top:0.8em; display:flex; align-items:center; justify-content:center; gap:0.5em; flex-wrap:wrap;">
+    <span class="card" style="padding:0.4em 0.8em; border-left:3px solid var(--accent);"><span class="accent bold">Playbook</span><br><span class="dim">New project</span></span>
+    <span style="color:var(--subtle);">→</span>
+    <span class="card" style="padding:0.4em 0.8em; border-left:3px solid var(--accent-warm);"><span class="warm bold">Skill</span><br><span class="dim">Project methodology</span></span>
+    <span style="color:var(--subtle);">→</span>
+    <span class="card" style="padding:0.4em 0.8em; border-left:3px solid #98c379;"><span class="green bold">Template</span><br><span class="dim">Project card</span></span>
+    <span style="color:var(--subtle);">→</span>
+    <span class="card" style="padding:0.4em 0.8em; border-left:3px solid #e06c75;"><span class="red bold">Tool</span><br><span class="dim">Calculate deadlines</span></span>
+  </div>
+  <p class="fragment" style="font-size:0.8em; margin-top:0.6em;">
+    With the friction you define. The checkpoints you choose.<br>
+    The <span class="accent bold">validation</span> you require.
+  </p>
+</section>
+
+<section>
+  <h3>Compliance Check</h3>
+  <blockquote style="font-size:0.8em;">
+    "Verify my project plan against my specifications"
+  </blockquote>
+  <div class="fragment" style="font-size:0.82em; margin-top:0.8em; display:flex; justify-content:center; gap:1.2em;">
+    <span class="card" style="padding:0.5em 1em; border-left:3px solid #98c379; text-align:center;"><span class="green bold" style="font-size:1.3em;">&#x2705;</span><br><span class="dim">Compliant</span></span>
+    <span class="card" style="padding:0.5em 1em; border-left:3px solid var(--accent-warm); text-align:center;"><span class="warm bold" style="font-size:1.3em;">&#x26A0;&#xFE0F;</span><br><span class="dim">Needs review</span></span>
+    <span class="card" style="padding:0.5em 1em; border-left:3px solid #e06c75; text-align:center;"><span class="red bold" style="font-size:1.3em;">&#x274C;</span><br><span class="dim">Non-compliant</span></span>
+  </div>
+  <p class="fragment" style="font-size:0.82em; margin-top:0.8em;">
+    Don't only build AI —<br>use it to <span class="accent bold">satisfy your own audit requirements</span>.
+  </p>
+</section>
+
+<!-- ============================================================ -->
+<!-- EXTENDING COPILOT'S REACH                                     -->
+<!-- ============================================================ -->
+<section>
+  <h3>Extending Copilot's reach</h3>
+  <p style="font-size:0.82em;">
+    Your <code>.ai/</code> folder works with all of them. After all, it's just text.
+  </p>
+  <div style="font-size:0.78em; display:flex; justify-content:center; gap:0.8em; flex-wrap:wrap; margin-top:0.6em;">
+    <span class="card" style="padding:0.4em 1em; border-left:3px solid var(--accent); text-align:center;"><span class="accent bold">Copilot</span></span>
+    <span class="card" style="padding:0.4em 1em; border-left:3px solid var(--accent-warm); text-align:center;"><span class="warm bold">Claude Code</span></span>
+    <span class="card" style="padding:0.4em 1em; border-left:3px solid #c678dd; text-align:center;"><span style="color:#c678dd; font-weight:600;">Claude Code<br>in Copilot</span></span>
+    <span class="card" style="padding:0.4em 1em; border-left:3px solid #98c379; text-align:center;"><a href="https://github.com/badlogic/pi-mono/" target="_blank" style="text-decoration:none;"><span class="green bold">Pi</span></a></span>
+    <span class="card" style="padding:0.4em 1em; border-left:3px solid #e06c75; text-align:center;"><span class="dim">your next tool</span></span>
+  </div>
+  <p class="fragment" style="font-size:0.82em; margin-top:0.8em;">
+    Run your favorite framework <span class="dim">(mine: Claude Code)</span> in the terminal inside Copilot, or install it as an extension.
+  </p>
+  <p class="fragment" style="font-size:0.9em; margin-top:0.8em;">
+    Tools change.<br>The method <span class="warm bold">remains</span>.
+  </p>
+  <p class="fragment" style="font-size:0.78em; margin-top:0.8em;">
+    My two cents: The frameworks that matter are the ones providing <span class="accent bold">targeted compute</span> —<br>
+    subagents for your tasks, inner files to track progress, scheduling.<br>
+    Not wrapping text instructions behind commands.
+  </p>
+</section>
+
+<section>
+  <p style="font-size:1.1em;">
+    Your files are your <span class="warm bold">agent specification</span>.
+  </p>
+  <p class="fragment" style="font-size:0.85em; margin-top:0.6em;">
+    Portable across tools — GitHub Copilot today, your production orchestrator tomorrow.
+  </p>
+  <div class="fragment" style="font-size:0.82em; display:flex; justify-content:center; gap:0.8em; margin-top:0.8em;">
+    <span class="card" style="padding:0.4em 1em; border-left:3px solid var(--accent);"><span class="accent bold">Testable</span></span>
+    <span class="card" style="padding:0.4em 1em; border-left:3px solid var(--accent-warm);"><span class="warm bold">Versionable</span></span>
+    <span class="card" style="padding:0.4em 1em; border-left:3px solid #98c379;"><span class="green bold">Auditable</span></span>
+    <span class="card" style="padding:0.4em 1em; border-left:3px solid #c678dd;"><span style="color:#c678dd; font-weight:600;">Shareable</span></span>
+  </div>
+  <p class="fragment" style="font-size:1em; margin-top:0.8em;">
+    <span class="accent bold">For most teams, this is all you need.</span>
+  </p>
+</section>
+
+<!-- ============================================================ -->
+<!-- ACT III TITLE                                                 -->
+<!-- ============================================================ -->
+<section class="act-slide">
+  <div class="act-number">Act III — Application</div>
+  <h2>AI-Driven Development<br>That Survives an Audit</h2>
+</section>
+
+<!-- ============================================================ -->
+<!-- THE VISION                                                    -->
+<!-- ============================================================ -->
+<section>
+  <h2>The end game</h2>
+  <p style="font-size:0.9em;">
+    Everyone on your team — engineers, PMs, designers, compliance officers —<br><span class="accent bold">can work through agents</span>.
+  </p>
+  <p class="fragment" style="font-size:0.88em; margin-top:0.6em;">
+    The orchestrator agent becomes the <span class="warm bold">interface to your processes</span>.
+  </p>
+</section>
+
+<section>
+  <h3>What changes</h3>
+  <div style="font-size:0.82em; display:flex; justify-content:center; gap:0.8em; margin-top:0.4em;">
+    <span class="card" style="padding:0.5em 0.8em; border-left:3px solid var(--accent); flex:1; text-align:center;"><span class="accent bold">Processes</span><br><span class="dim" style="font-size:0.85em;">followed naturally</span></span>
+    <span class="card" style="padding:0.5em 0.8em; border-left:3px solid var(--accent-warm); flex:1; text-align:center;"><span class="warm bold">Documentation</span><br><span class="dim" style="font-size:0.85em;">produced as a byproduct</span></span>
+    <span class="card" style="padding:0.5em 0.8em; border-left:3px solid #98c379; flex:1; text-align:center;"><span class="green bold">Gaps</span><br><span class="dim" style="font-size:0.85em;">caught before auditors do</span></span>
+  </div>
+  <p class="fragment" style="font-size:0.88em; margin-top:0.8em;">
+    All company knowledge, quality management included, lives in files.<br>
+    The agent enforces it. <span class="green bold">People focus on thinking and deciding.</span>
+  </p>
+</section>
+
+<section>
+  <h2 style="font-size:1.2em;">Where value lives</h2>
+  <div style="font-size:0.82em; display:flex; justify-content:center; gap:1em; margin-top:0.6em;">
+    <span class="card" style="padding:0.6em 1.2em; border-left:3px solid var(--accent-warm); flex:1; max-width:350px;">
+      <span class="warm bold" style="font-size:1.1em;">Specifications</span><br>
+      <span class="dim">What to build, what can go wrong, how it should behave</span>
+    </span>
+    <span class="card" style="padding:0.6em 1.2em; border-left:3px solid var(--accent); flex:1; max-width:350px;">
+      <span class="accent bold" style="font-size:1.1em;">Tests</span><br>
+      <span class="dim">Prove it works</span>
+    </span>
+  </div>
+  <p class="fragment" style="font-size:0.85em; margin-top:0.8em;">
+    Code is increasingly a <span class="dim">byproduct</span> —<br>
+    generated from well-written specs, validated by well-written tests.
+  </p>
+  <p class="fragment" style="font-size:0.9em; margin-top:0.8em;">
+    The hard work — and the rewarding work — is translating <span class="warm bold">business pain</span> into <span class="accent bold">structured requirements</span>.<br>
+    That's where an agent can help you most.
+  </p>
+</section>
+
+<!-- ============================================================ -->
+<!-- IDEA 1: TICKET IS DEAD                                        -->
+<!-- ============================================================ -->
+<section>
+  <h3>Idea 1</h3>
+  <h2 style="font-size:1.4em;">The ticket is dead<br><span style="font-size:0.55em; color:var(--subtle); font-weight:400;">as a container of truth</span></h2>
+  <div style="font-size:0.82em; margin-top:0.6em;">
+    <p class="fragment">Your ticket has a title, a description, and 47 comments.</p>
+    <p class="fragment">Requirements live in the description. Or the comments. Or a linked doc. Or someone's head.</p>
+  </div>
+</section>
+
+<section>
+  <h3>The shift</h3>
+  <div style="font-size:0.82em;">
+    <p>Tickets are great at what they do: <span class="accent bold">managing priorities</span>.</p>
+    <p class="fragment" style="margin-top:0.5em;">But they come from a pre-AI world, where breaking things down into small units was necessary to <span class="warm">share information</span> and <span class="warm">split complex work</span>.</p>
+    <p class="fragment" style="margin-top:0.8em;">With AI, let tickets manage the queue.<br>Move the truth into <span class="accent bold">versioned spec files</span> — Markdown, in git — that your agent can read, verify, and enforce.</p>
+    <p class="fragment" style="margin-top:0.5em;"><code style="color:var(--accent); font-size:0.9em;">Spec: specs/{domain}/{feature}/</code></p>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- IDEA 2: SPEC CHAPTER                                          -->
+<!-- ============================================================ -->
+<section>
+  <h3>Idea 2</h3>
+  <h2 style="font-size:1.3em;">One versioned Markdown file per feature<br>as the unit of work</h2>
+  <p class="fragment" style="font-size:0.9em; margin-top:0.5em;">We call it a <span class="accent bold">spec chapter</span>.</p>
+</section>
+
+<section>
+  <h3>9 sections <span class="dim" style="font-size:0.7em; font-weight:400;">(for example)</span></h3>
+  <table style="font-size:0.65em;">
+    <tbody>
+      <tr><td class="warm bold">§1 Requirements</td><td>Humans own, AI helps structure</td><td>REQ-IDs, acceptance criteria</td></tr>
+      <tr><td class="warm bold">§2 Risk Controls</td><td>Humans own, AI helps identify gaps</td><td>Hazards, mitigations</td></tr>
+      <tr><td class="accent bold">§3 Design</td><td>AI drafts, humans bring <span class="warm">experience</span></td><td>Architecture, decisions</td></tr>
+      <tr><td class="accent bold">§4 Verification</td><td>AI runs tests + collects via CLI</td><td>Test results, artifacts</td></tr>
+      <tr><td class="warm bold">§5 Validation</td><td>Humans own, conduct with AI</td><td>Real-system testing</td></tr>
+      <tr><td class="accent bold">§6 Operational</td><td>AI drafts, humans review</td><td>Logging, monitoring, rollout</td></tr>
+      <tr><td class="accent bold">§7 Security</td><td>AI drafts and assists, humans bring <span class="warm">experience</span></td><td>Data flows, threats, <span title="Software Bill of Materials" style="cursor:help; text-decoration:underline dotted;">SBOM</span></td></tr>
+      <tr><td class="green bold">§8 Approval</td><td>Humans sign off</td><td>Scaled by safety class</td></tr>
+      <tr><td class="dim bold">§9 Change History</td><td>Git + AI summary</td><td>What changed and why</td></tr>
+    </tbody>
+  </table>
+  <p class="dim" style="font-size:0.75em; margin-top:0.4em;">Complex features can split sections into separate files within the same folder.</p>
+</section>
+
+<section>
+  <p class="key-statement" style="font-size:1.1em;">Humans bring <span class="accent bold">experience</span>, own the <span class="accent bold">intent</span><br>and the <span class="accent bold">approval</span>.</p>
+  <p class="fragment" style="font-size:0.9em; margin-top:0.6em;">AI accelerates <span class="warm">everything in between</span>.</p>
+  <p class="fragment" style="font-size:0.9em; margin-top:0.6em;">Single source of truth: requirements, design, evidence, approval — <span class="accent bold">all in one place</span>.</p>
+</section>
+
+<!-- ============================================================ -->
+<!-- IDEA 3: PARALLEL PHASES                                       -->
+<!-- ============================================================ -->
+<section>
+  <h3>Idea 3</h3>
+  <h2 style="font-size:1.4em;">Three phases run in parallel</h2>
+  <table style="font-size:0.72em; margin-top:0.6em;">
+    <thead>
+      <tr><th></th><th>Cycle N</th><th>Cycle N+1</th><th>Cycle N+2</th></tr>
+    </thead>
+    <tbody>
+      <tr><td class="warm bold">Specify</td><td style="background:rgba(240,184,96,0.15);">Feature A</td><td style="background:rgba(240,184,96,0.15);">Feature B</td><td style="background:rgba(240,184,96,0.15);">Feature C</td></tr>
+      <tr><td class="accent bold">Build</td><td class="dim">—</td><td style="background:rgba(125,189,245,0.15);">Feature A</td><td style="background:rgba(125,189,245,0.15);">Feature B</td></tr>
+      <tr><td class="green bold">Verify</td><td class="dim">—</td><td class="dim">—</td><td style="background:rgba(109,217,143,0.15);">Feature A</td></tr>
+    </tbody>
+  </table>
+  <p class="fragment" style="font-size:0.8em; margin-top:0.5em;">
+    While you build Feature A, you're already specifying Feature B.<br>
+    <span class="dim">The pipeline never stalls.</span>
+  </p>
+  <p class="fragment dim" style="font-size:0.75em; margin-top:0.4em;">Sprints, continuous delivery, any cadence — the principle is the same.</p>
+</section>
+
+<section>
+  <h3>In practice — each feature iterates</h3>
+  <!-- Circular loop diagram using SVG -->
+  <div style="display:flex; justify-content:center; margin-top:0.4em;">
+    <svg viewBox="0 0 520 340" width="480" height="310" style="overflow:visible;">
+      <!-- Connecting arcs -->
+      <defs>
+        <marker id="arrowWarm" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6" fill="#f0b860"/></marker>
+        <marker id="arrowBlue" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6" fill="#7dbdf5"/></marker>
+        <marker id="arrowGreen" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6" fill="#6dd98f"/></marker>
+        <marker id="arrowRed" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6" fill="#f07070"/></marker>
+      </defs>
+      <!-- Nodes -->
+      <rect x="180" y="10" width="160" height="48" rx="8" fill="rgba(240,184,96,0.15)" stroke="#f0b860" stroke-width="2"/>
+      <text x="260" y="40" text-anchor="middle" fill="#f0b860" font-family="Inter,sans-serif" font-weight="600" font-size="17">Specify</text>
+      <rect x="370" y="120" width="140" height="48" rx="8" fill="rgba(125,189,245,0.12)" stroke="#7dbdf5" stroke-width="2"/>
+      <text x="440" y="150" text-anchor="middle" fill="#7dbdf5" font-family="Inter,sans-serif" font-weight="600" font-size="17">Build</text>
+      <rect x="310" y="260" width="140" height="48" rx="8" fill="rgba(109,217,143,0.12)" stroke="#6dd98f" stroke-width="2"/>
+      <text x="380" y="290" text-anchor="middle" fill="#6dd98f" font-family="Inter,sans-serif" font-weight="600" font-size="17">Verify</text>
+      <rect x="70" y="260" width="160" height="48" rx="8" fill="rgba(240,112,112,0.12)" stroke="#f07070" stroke-width="2"/>
+      <text x="150" y="290" text-anchor="middle" fill="#f07070" font-family="Inter,sans-serif" font-weight="600" font-size="17">Discover gap</text>
+      <rect x="10" y="120" width="160" height="48" rx="8" fill="rgba(240,184,96,0.12)" stroke="#f0b860" stroke-width="2"/>
+      <text x="90" y="150" text-anchor="middle" fill="#f0b860" font-family="Inter,sans-serif" font-weight="600" font-size="17">Refine spec</text>
+      <!-- Arrows: Specify → Build -->
+      <path d="M330,46 Q390,60 380,120" fill="none" stroke="#f0b860" stroke-width="2.5" marker-end="url(#arrowWarm)"/>
+      <!-- Build → Verify -->
+      <path d="M450,168 Q460,220 440,260" fill="none" stroke="#7dbdf5" stroke-width="2.5" marker-end="url(#arrowBlue)"/>
+      <!-- Verify → Discover gap -->
+      <path d="M310,284 L235,284" fill="none" stroke="#6dd98f" stroke-width="2.5" marker-end="url(#arrowGreen)"/>
+      <!-- Discover gap → Refine spec -->
+      <path d="M80,260 Q40,220 60,168" fill="none" stroke="#f07070" stroke-width="2.5" marker-end="url(#arrowRed)"/>
+      <!-- Refine spec → Specify -->
+      <path d="M120,120 Q140,70 185,52" fill="none" stroke="#f0b860" stroke-width="2.5" marker-end="url(#arrowWarm)"/>
+    </svg>
+  </div>
+  <p class="fragment" style="font-size:0.82em; margin-top:0.3em;">
+    The spec chapter stabilizes through <span class="accent bold">iteration</span>, not upfront perfection.
+  </p>
+  <p class="fragment" style="font-size:0.8em; margin-top:0.4em;">
+    The bottleneck shifts from writing code to <span class="warm">writing good requirements</span> and <span class="warm">steering design</span>.<br>
+    That's the genuinely human part — and AI makes it faster, not always easier.
+  </p>
+</section>
+
+<!-- ============================================================ -->
+<!-- SPEC CHAPTER DEMO                                             -->
+<!-- ============================================================ -->
+<section>
+  <h2>Spec chapter <span class="demo-badge">Demo</span></h2>
+  <p style="font-size:0.9em;">Route Optimization</p>
+  <p class="fragment dim" style="font-size:0.78em; margin-top:1em;">
+    Full spec chapter available in your participant materials.
+  </p>
+</section>
+
+<section>
+  <h2 style="font-size:1.2em;">What we observe</h2>
+  <p style="font-size:0.95em; margin-top:0.4em;">
+    The bureaucracy of maintaining documentation is what <span class="red bold">slows teams</span>.
+  </p>
+  <p class="fragment" style="font-size:0.88em; margin-top:0.6em;">
+    Here you <span class="accent bold">talk with AI about ideas and content</span>,<br>
+    and AI helps you structure the result and flag what you shouldn't miss.
+  </p>
+  <p class="fragment" style="font-size:0.95em; margin-top:0.8em;">
+    The spec chapter <em>is</em> the documentation —<br>
+    for <span class="warm">you</span>, your <span class="warm">team</span>, <span class="accent">AI</span>, <span class="green">auditors</span>. All at once.
+  </p>
+</section>
+
+<!-- ============================================================ -->
+<!-- PLAYBOOK PIPELINE                                             -->
+<!-- ============================================================ -->
+<section>
+  <h2>Example playbook pipeline</h2>
+  <div style="display:flex; justify-content:center; gap:1.2em; margin-top:0.4em;">
+    <!-- Pipeline cards -->
+    <div style="font-size:0.7em; display:flex; flex-direction:column; align-items:center; gap:0.2em;">
+      <div style="background:rgba(240,184,96,0.15); border:1px solid var(--accent-warm); border-radius:6px; padding:0.4em 1.2em; width:100%; text-align:center;">
+        <span class="warm bold">meeting-to-specs</span> → spec chapters
+      </div>
+      <span class="arrow" style="font-size:1.1em;">↓</span>
+      <div style="background:rgba(125,189,245,0.12); border:1px solid var(--accent); border-radius:6px; padding:0.4em 1.2em; width:100%; text-align:center;">
+        <span class="accent bold">implement-chapter</span> → code + design docs
+      </div>
+      <span class="arrow" style="font-size:1.1em;">↓</span>
+      <div style="background:rgba(109,217,143,0.12); border:1px solid var(--accent-green); border-radius:6px; padding:0.4em 1.2em; width:100%; text-align:center;">
+        <span class="green bold">verify-chapter</span> → test evidence + CI artifacts
+      </div>
+      <span class="arrow" style="font-size:1.1em;">↓</span>
+      <div style="background:rgba(109,217,143,0.12); border:1px solid var(--accent-green); border-radius:6px; padding:0.4em 1.2em; width:100%; text-align:center;">
+        <span class="green bold">validate-chapter</span> → real-system validation
+      </div>
+      <span class="arrow" style="font-size:1.1em;">↓</span>
+      <div style="background:rgba(109,217,143,0.25); border:2px solid var(--accent-green); border-radius:6px; padding:0.4em 1.2em; width:100%; text-align:center;">
+        <span class="green bold">approve-release</span> → signed git tag
+      </div>
+    </div>
+    <!-- Loop bracket on the right -->
+    <div style="display:flex; flex-direction:column; align-items:center; padding-top:0em;">
+      <div style="border-right:2px solid var(--accent-warm); border-top:2px solid var(--accent-warm); border-bottom:2px solid var(--accent-warm); border-radius:0 8px 8px 0; height:8em; width:1em;"></div>
+      <span class="warm" style="font-size:0.6em; margin-top:0.3em;">↺ loop until stable</span>
+    </div>
+  </div>
+</section>
+
+<section>
+  <p class="key-statement" style="font-size:1.1em;">
+    This scales from 2 people to 200.
+  </p>
+  <p class="fragment" style="font-size:0.88em; margin-top:0.8em;">
+    And because everyone works through agents,<br>all of your processes are followed <span class="accent bold">naturally</span>.
+  </p>
+  <div class="fragment" style="font-size:0.75em; display:flex; justify-content:center; gap:0.6em; margin-top:1em; flex-wrap:wrap;">
+    <span class="card" style="padding:0.5em 1em; border-left:3px solid var(--accent); text-align:center;"><span class="accent bold">Engineering</span></span>
+    <span class="card" style="padding:0.5em 1em; border-left:3px solid var(--accent-warm); text-align:center;"><span class="warm bold">Product</span></span>
+    <span class="card" style="padding:0.5em 1em; border-left:3px solid var(--accent-green); text-align:center;"><span class="green bold">Compliance</span></span>
+    <span class="card" style="padding:0.5em 1em; border-left:3px solid #c678dd; text-align:center;"><span style="color:#c678dd; font-weight:600;">Operations</span></span>
+  </div>
+  <p class="fragment dim" style="font-size:0.78em; margin-top:0.6em;">
+    Every department can have its own <code>.ai/</code> spaces — centralized or distributed, all loadable into <span class="accent">Copilot</span>.
+  </p>
+</section>
+
+<!-- ============================================================ -->
+<!-- GUARDRAILS                                                    -->
+<!-- ============================================================ -->
+<section>
+  <h2>Hard limits — encoded in your playbooks</h2>
+  <div style="font-size:0.8em; text-align:left; max-width:900px; margin:0 auto;">
+    <div class="card red" style="margin-bottom:0.4em;"><span class="red bold">Never invent requirements</span><br><span class="dim">Flag unknowns with [NEEDS CLARIFICATION]</span></div>
+    <div class="card red" style="margin-bottom:0.4em;"><span class="red bold">Never fabricate evidence</span><br><span class="dim">Tool layer queries CI via CLI (<code>gh</code>, <code>az pipelines</code>) — agent reads results, doesn't invent them</span></div>
+    <div class="card red" style="margin-bottom:0.4em;"><span class="red bold">Never approve on behalf of humans</span><br><span class="dim">Approval is always a human act — the agent prepares, never signs off</span></div>
+    <div class="card red"><span class="red bold">Never modify frozen releases</span><br><span class="dim">Tagged versions are immutable</span></div>
+  </div>
+</section>
+
+<section data-visibility="hidden">
+  <h3>AI Governance <span class="dim" style="font-size:0.7em; font-weight:400;">— what NIST AI RMF actually asks</span></h3>
+  <div style="font-size:0.8em;">
+    <p class="fragment fade-in-then-semi-out"><span class="accent bold">Govern</span> — <code>governance.md</code>: approved models, data exposure policy, accountability chain</p>
+    <p class="fragment fade-in-then-semi-out"><span class="warm bold">Map</span> — <code>risk-map.md</code>: where AI is used, failure impact, risk classification per feature</p>
+    <p class="fragment fade-in-then-semi-out"><span class="green bold">Measure</span> — <code>evaluation.md</code>: what to capture, how to review, drift detection criteria</p>
+    <p class="fragment"><span class="red bold">Manage</span> — <code>incident-response.md</code>: human override protocol, escalation, continuous improvement</p>
+  </div>
+  <p class="fragment dim" style="font-size:0.75em; margin-top:0.5em;">Four Markdown files. In your repo. That's a governance framework.</p>
+</section>
+
+<!-- ============================================================ -->
+<!-- CLOSING                                                       -->
+<!-- ============================================================ -->
+<section>
+  <h2>Your knowledge is your moat</h2>
+  <p style="font-size:0.9em;">
+    Everyone has access to GPT, Claude, Gemini.<br>
+    Your competitors have the same models you do.
+  </p>
+  <p class="fragment" style="font-size:0.9em; margin-top:0.8em;">
+    What they miss is your <span class="gradient-text" style="font-size:1.1em;">method</span>,<br>
+    your <span class="accent bold">business understanding</span>,<br>
+    your <span class="accent bold">experience</span> <span class="dim">(to preserve!)</span>,<br>
+    your <span class="gradient-text" style="font-size:1.1em;">structured knowledge</span>.
+  </p>
+</section>
+
+<section>
+  <h2 style="font-size:1.3em;">File-based intelligence is <span class="gradient-text">portable</span></h2>
+  <p style="font-size:0.8em;">
+    It survives tool changes, team changes,<br>investor questions, audits.
+  </p>
+  <p class="fragment" style="font-size:0.85em; margin-top:0.8em;">
+    <span class="accent">GitHub Copilot</span>, <span class="accent">Claude Code</span>, <span class="accent">GitHub Copilot + Claude Code</span>,<br>
+    your app on <span class="accent">Azure</span> — own your process, not your toolchain.
+  </p>
+</section>
+
+<section>
+  <h2>Start today</h2>
+  <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.5em; max-width:900px; margin:0.8em auto 0; font-size:0.78em;">
+    <div class="card fragment" style="padding:0.6em 1em; border-left:3px solid var(--accent);">
+      <span class="accent bold" style="font-size:1.1em;">1.</span> Create <code>.ai/</code> folders<br>
+      <span class="dim">in every project you want AI assistance</span>
+    </div>
+    <div class="card fragment" style="padding:0.6em 1em; border-left:3px solid var(--accent-warm);">
+      <span class="warm bold" style="font-size:1.1em;">2.</span> Write playbooks<br>
+      <span class="dim">for your most business-valuable processes</span>
+    </div>
+    <div class="card fragment" style="padding:0.6em 1em; border-left:3px solid var(--accent-green);">
+      <span class="green bold" style="font-size:1.1em;">3.</span> Test them<br>
+      <span class="dim">on GitHub Copilot <span style="color:#c678dd;">(+ Claude Code)</span></span>
+    </div>
+    <div class="card fragment" style="padding:0.6em 1em; border-left:3px solid #c678dd;">
+      <span style="color:#c678dd; font-weight:600; font-size:1.1em;">4.</span> Iterate<br>
+      <span class="dim">if it fails, ask AI to refine your playbooks</span>
+    </div>
+  </div>
+  <p class="fragment" style="font-size:0.85em; margin-top:0.8em;">
+    No complicated frameworks needed.<br>
+    Just talk to models directly, <span class="warm bold">own the context window</span>.
+  </p>
+  <p class="fragment" style="font-size:0.82em; margin-top:0.6em;">
+    And most importantly — <span class="accent bold">structure your knowledge</span> so everything is accessible to AI:<br>
+    meeting transcripts, notes, processes — all in plain text files, ready to be read.<br>
+    <span class="warm">Refine information every time you touch it.</span>
+  </p>
+</section>
+
+<!-- ============================================================ -->
+<!-- Q&A                                                           -->
+<!-- ============================================================ -->
+<section>
+  <h2>Q&A</h2>
+  <div class="divider"></div>
+  <p class="dim" style="font-size:0.78em; margin-top:1em;">
+    Charles-Édouard Bardyn · AI Swiss<br>
+    <a href="https://a-i.swiss" target="_blank" style="color:var(--subtle);">a-i.swiss</a><br>
+    <a href="https://a-i.swiss/guides/co-thinking-in-action" target="_blank" style="color:var(--accent); font-size:0.9em;">Co-thinking in action — guide</a>
+  </p>
+  <p class="dim" style="font-size:0.5em; margin-top:2em;">
+    Training material by <a href="https://a-i.swiss" style="color:var(--subtle);">AI Swiss</a>. Licensed under <a href="https://creativecommons.org/licenses/by/4.0/" style="color:var(--subtle);">CC BY 4.0</a>.
+  </p>
+</section>
+
+<!-- ============================================================ -->
+<!-- APPENDIX                                                      -->
+<!-- ============================================================ -->
+<section data-visibility="hidden">
+  <h2>Web AI vs. Local AI platform</h2>
+  <table style="font-size:0.72em;">
+    <thead><tr><th>Web-based AI (ChatGPT, Gemini, ...)</th><th>GitHub Copilot-style (Cursor, Kilo Code,...)</th></tr></thead>
+    <tbody>
+      <tr><td>File access via upload</td><td>Direct access to your files</td></tr>
+      <tr><td>Limited file editing</td><td>Direct, transparent editing (diffs)</td></tr>
+      <tr><td>Single model provider</td><td>Choice of model (GPT, Claude, Gemini...)</td></tr>
+      <tr><td>Limited external memory</td><td>External memory = simple file structure</td></tr>
+      <tr><td>Limited procedural memory (custom GPTs...)</td><td>Procedural memory = simple instruction file</td></tr>
+      <tr><td>Basic agentic behavior</td><td>Powerful, configurable agentic behavior</td></tr>
+      <tr><td>Limited integrations</td><td>Unlimited integrations (MCP, API, scripts...)</td></tr>
+      <tr><td>Open source impossible</td><td>Open source possible (Kilo Code, Void...)</td></tr>
+    </tbody>
+  </table>
+</section>
+
+</div><!-- /.slides -->
+</div><!-- /.reveal -->
+
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/highlight/highlight.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js-plugins@latest/chalkboard/plugin.js"></script>
+<script>
+  Reveal.initialize({
+    hash: true,
+    slideNumber: 'c/t',
+    width: 1280,
+    height: 720,
+    margin: 0.04,
+    center: true,
+    transition: 'fade',
+    transitionSpeed: 'fast',
+    backgroundTransition: 'fade',
+    pdfSeparateFragments: false,
+    totalTime: 10800,
+    chalkboard: {
+      boardmarkerWidth: 4,
+      chalkWidth: 4,
+      chalkEffect: 0
+    },
+    plugins: [ RevealHighlight, RevealChalkboard ]
+  });
+</script>
+</body>
+</html>
